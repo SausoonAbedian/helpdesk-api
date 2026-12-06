@@ -1,0 +1,8 @@
+idempotency-restart.ps1 against http://localhost:5001 at 2026-12-06 15:24:12Z
+
+key restart-7b2c5555c10c417bb1f23b02165d44cf
+before restart -> 201, ticket id 4
+api container restarted
+after restart  -> 201, ticket id 4
+identical response body: True
+ticket rows with that id: 1

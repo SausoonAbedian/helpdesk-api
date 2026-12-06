@@ -1,0 +1,5 @@
+seed-10k.ps1 at 2026-12-06 15:24:14Z
+
+tickets before: 4
+tickets after:  10004 (+10000)
+distinct created_at among seeded rows: 100

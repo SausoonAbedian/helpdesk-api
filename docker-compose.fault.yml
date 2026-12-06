@@ -1,0 +1,6 @@
+# Demo override: maps GET /fault so scripts/bad-requests.ps1 can show a 500 as ProblemDetails.
+# docker compose -f docker-compose.yml -f docker-compose.fault.yml up -d
+services:
+  api:
+    environment:
+      ENABLE_FAULT_ROUTE: "1"

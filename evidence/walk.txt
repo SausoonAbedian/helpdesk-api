@@ -1,0 +1,12 @@
+walk.ps1 against http://localhost:5001 at 2026-12-06 15:24:38Z
+
+tickets before the walk: 10004
+page size: 100, pages walked: 101
+tickets inserted during the walk: 10
+distinct tickets seen: 10014
+duplicates: 0
+pre-existing tickets missed: 0
+
+page after row 9,000 (100 rows), logical reads on dbo.tickets:
+  keyset (WHERE created_at/id > cursor): 7
+  OFFSET 9000 ROWS FETCH NEXT 100:       99

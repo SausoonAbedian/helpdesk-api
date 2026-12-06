@@ -1,0 +1,9 @@
+idempotency-race.ps1 against http://localhost:5001 at 2026-12-06 15:23:49Z
+
+key race-f55b70eadebd4582aed39e69560df933
+request 1 -> 201, ticket id 3, replayed=True
+request 2 -> 201, ticket id 3, replayed=False
+same ticket id in both responses: True
+ticket rows created: 1
+idempotency key rows: 1
+same key, different body -> 422 application/problem+json

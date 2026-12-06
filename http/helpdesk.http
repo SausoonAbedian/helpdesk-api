@@ -1,0 +1,78 @@
+@baseUrl = http://localhost:5001
+
+### Health
+GET {{baseUrl}}/health
+
+### Create a ticket (201, Location and ETag headers)
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+
+{
+  "title": "Printer on floor 3 is jammed",
+  "description": "Paper stuck in tray 2."
+}
+
+### Read it back (copy the id from the Location header)
+GET {{baseUrl}}/tickets/1
+
+### Update it (paste the ETag from the GET into If-Match)
+PUT {{baseUrl}}/tickets/1
+Content-Type: application/json
+If-Match: "00000000000007D1"
+
+{
+  "title": "Printer on floor 3 is jammed",
+  "description": "Paper stuck in tray 2.",
+  "status": "in_progress"
+}
+
+### Update without If-Match (428)
+PUT {{baseUrl}}/tickets/1
+Content-Type: application/json
+
+{
+  "title": "Printer on floor 3 is jammed",
+  "status": "closed"
+}
+
+### Idempotent create: send this twice, get the same ticket id both times
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+Idempotency-Key: demo-key-0001
+
+{
+  "title": "Need access to the shared drive"
+}
+
+### Same key, different body (422)
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+Idempotency-Key: demo-key-0001
+
+{
+  "title": "Something else entirely"
+}
+
+### Validation error (400 with errors.title)
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### First page
+GET {{baseUrl}}/tickets?limit=20
+
+### Next page (paste nextCursor from the previous response)
+GET {{baseUrl}}/tickets?limit=20&cursor=PASTE_NEXT_CURSOR
+
+### Filter by status
+GET {{baseUrl}}/tickets?status=open&limit=20
+
+### Delete (paste the current ETag)
+DELETE {{baseUrl}}/tickets/1
+If-Match: "00000000000007D2"
+
+### Not found (404)
+GET {{baseUrl}}/tickets/999999999

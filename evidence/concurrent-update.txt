@@ -1,0 +1,9 @@
+concurrent-update.ps1 against http://localhost:5001 at 2026-12-06 15:23:26Z
+
+ticket 2
+client A read ETag "00000000000007D2"
+client B read ETag "00000000000007D2"
+client A PUT status=in_progress -> 200 (new ETag "00000000000007D3")
+client B PUT status=closed      -> 412 application/problem+json
+PUT without If-Match            -> 428 application/problem+json
+final status in the database    -> in_progress

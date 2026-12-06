@@ -1,0 +1,13 @@
+bad-requests.ps1 against http://localhost:5001 at 2026-12-06 15:23:05Z
+
+case                     method status   content-type
+empty body               POST   400      application/problem+json
+malformed JSON           POST   400      application/problem+json
+ticket does not exist    GET    404      application/problem+json
+wrong JSON type          POST   400      application/problem+json
+unknown status value     POST   400      application/problem+json
+wrong HTTP method        PATCH  405      application/problem+json
+unsupported media type   POST   415      application/problem+json
+forced server error      GET    500      application/problem+json
+
+all 8 returned application/problem+json: True

@@ -1,0 +1,32 @@
+# Local development only. The SA password below is a throwaway value for a disposable container.
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Helpdesk_Dev_Pass1"
+      MSSQL_PID: "Developer"
+    ports:
+      - "14330:1433"   # 14330 on the host, so a local SQL Server on 1433 is not affected
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  api:
+    build: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ConnectionStrings__Helpdesk: "Server=sql,1433;Database=helpdesk;User Id=sa;Password=Helpdesk_Dev_Pass1;TrustServerCertificate=True;Encrypt=True"
+    ports:
+      - "5001:8080"
+    depends_on:
+      sql:
+        condition: service_healthy
+
+volumes:
+  sqldata:
